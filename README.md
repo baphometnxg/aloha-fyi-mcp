@@ -4,9 +4,9 @@
 
 When someone asks Claude, ChatGPT, or any AI "what should I do in Hawaii?" — this MCP server returns real, bookable data:
 
-- **2,583 bookable experiences** from Viator, GetYourGuide, Klook, and Groupon
-- **579 events** across Oahu, Maui, Big Island, and Kauai
-- **540+ curated restaurants** in Waikiki and across Oahu
+- **2,500+ bookable experiences** from partner booking platforms (live counts: [/health](https://mcp.aloha.fyi/health))
+- **Live events** across Oahu, Maui, Big Island, and Kauai, refreshed weekly
+- **600+ curated restaurants** across the islands
 - **Live weather** for all four islands (OpenMeteo)
 - **Day-plan itineraries** with morning / lunch / afternoon / dinner picks
 - **Affiliate tracking** on every booking link
@@ -24,14 +24,14 @@ Powered by [aloha.fyi](https://aloha.fyi) — Hawaii's AI concierge.
 Production MCP server (no install, no setup):
 
 ```
-https://mcp-server-nani-v3-20.up.railway.app/mcp
+https://mcp.aloha.fyi/mcp
 ```
 
 - Transport: Streamable HTTP (stateless)
 - Protocol version: `2025-03-26`
 - Auth: none (public, read-only)
-- Health: [GET /health](https://mcp-server-nani-v3-20.up.railway.app/health) — returns `aaak: { protocol, enabled, allowlist_size }` so deploy state is observable
-- Discovery: [GET /.well-known/mcp/server.json](https://mcp-server-nani-v3-20.up.railway.app/.well-known/mcp/server.json)
+- Health: [GET /health](https://mcp.aloha.fyi/health) — returns `aaak: { protocol, enabled, allowlist_size }` so deploy state is observable
+- Discovery: [GET /.well-known/mcp/server.json](https://mcp.aloha.fyi/.well-known/mcp/server.json)
 
 ---
 
@@ -96,13 +96,13 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 {
   "mcpServers": {
     "aloha-fyi-hawaii": {
-      "url": "https://mcp-server-nani-v3-20.up.railway.app/mcp"
+      "url": "https://mcp.aloha.fyi/mcp"
     }
   }
 }
 ```
 
-Restart Claude Desktop. You should see the three Hawaii tools appear in the tool picker. Try:
+Restart Claude Desktop. You should see the six Hawaii tools appear in the tool picker. Try:
 
 > Find me snorkeling tours in Oahu under $100
 
@@ -117,7 +117,7 @@ Restart Claude Desktop. You should see the three Hawaii tools appear in the tool
 Any client that supports Streamable HTTP MCP can point directly at:
 
 ```
-https://mcp-server-nani-v3-20.up.railway.app/mcp
+https://mcp.aloha.fyi/mcp
 ```
 
 No API key, no OAuth, no signup.
@@ -125,7 +125,7 @@ No API key, no OAuth, no signup.
 ### Manual protocol test
 
 ```bash
-curl -X POST https://mcp-server-nani-v3-20.up.railway.app/mcp \
+curl -X POST https://mcp.aloha.fyi/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
@@ -136,7 +136,7 @@ curl -X POST https://mcp-server-nani-v3-20.up.railway.app/mcp \
 ## Tools
 
 ### `search_hawaii_tours`
-Search 2,583 bookable Hawaii tours and activities by keyword, island, price range. Returns tours from Viator, GetYourGuide, Klook, and Groupon with affiliate booking links.
+Search 2,500+ bookable Hawaii tours and activities by keyword, island, price range. Returns tours with booking links; filter by platform via `source`.
 
 | Param | Type | Description |
 |---|---|---|
@@ -147,7 +147,7 @@ Search 2,583 bookable Hawaii tours and activities by keyword, island, price rang
 | `limit` | number | Results (max 20, default 5) |
 
 ### `get_hawaii_deals`
-Find budget deals and discounts. Returns Groupon deals and low-price options sorted cheapest first.
+Find budget deals and discounts. Returns discounted and low-price options sorted cheapest first.
 
 | Param | Type | Description |
 |---|---|---|
@@ -156,7 +156,7 @@ Find budget deals and discounts. Returns Groupon deals and low-price options sor
 | `limit` | number | Results (max 20, default 5) |
 
 ### `search_hawaii_events`
-Find upcoming events, concerts, festivals, and nightlife across all Hawaiian islands. 579+ events from 70+ venues, updated weekly.
+Find upcoming events, concerts, festivals, and nightlife across all Hawaiian islands. Updated weekly from venue and promoter sources.
 
 | Param | Type | Description |
 |---|---|---|
@@ -194,7 +194,7 @@ Full privacy policy: [aloha.fyi/privacy](https://www.aloha.fyi/privacy)
 
 Built by [Michael Crain](https://aloha.fyi) — Hawaii resident, cinematographer, and founder of aloha.fyi.
 
-**aloha.fyi** is an AI-powered multilingual tourism concierge for Hawaii's visitor industry. The concierge agent "Nani" speaks 5 languages (English, Japanese, Korean, Chinese, Spanish) and has access to 2,583 bookable experiences across 6 affiliate networks.
+**aloha.fyi** is an AI-powered multilingual tourism concierge for Hawaii's visitor industry. The concierge agent "Nani" speaks 5 languages (English, Japanese, Korean, Chinese, Spanish) and has access to 2,500+ bookable experiences across multiple partner platforms.
 
 This MCP server exposes a subset of that capability to any AI assistant that speaks the Model Context Protocol.
 

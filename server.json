@@ -2,22 +2,29 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.baphometnxg/aloha-fyi-mcp",
   "title": "aloha.fyi Hawaii",
-  "description": "Hawaii MCP: tours, events, weather, restaurants, and day-plan itineraries across 4 islands.",
-  "websiteUrl": "https://aloha.fyi",
+  "description": "Read-only Hawaii MCP: 2,500+ tours, 600+ restaurants, events, weather, day itineraries, 4 islands.",
   "repository": {
     "url": "https://github.com/baphometnxg/aloha-fyi-mcp",
     "source": "github"
   },
-  "version": "1.2.0",
+  "version": "1.3.0",
+  "websiteUrl": "https://aloha.fyi",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp-server-nani-v3-20.up.railway.app/mcp"
+      "url": "https://mcp.aloha.fyi/mcp"
     }
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "tool": "manual",
+      "categories": [
+        "Travel",
+        "Local Information"
+      ],
+      "contact": "michael@aloha.fyi",
+      "discovery_endpoint": "https://mcp.aloha.fyi/.well-known/mcp/server.json",
+      "health_endpoint": "https://mcp.aloha.fyi/health",
+      "privacy_policy": "https://www.aloha.fyi/privacy",
       "tags": [
         "travel",
         "hawaii",
@@ -31,19 +38,13 @@
         "big-island",
         "kauai",
         "events",
-        "concerts",
+        "restaurants",
+        "weather",
         "luau",
         "snorkeling",
         "helicopter"
       ],
-      "categories": [
-        "Travel",
-        "Local Information"
-      ],
-      "contact": "alohatours@proton.me",
-      "privacy_policy": "https://www.aloha.fyi/privacy",
-      "health_endpoint": "https://mcp-server-nani-v3-20.up.railway.app/health",
-      "discovery_endpoint": "https://mcp-server-nani-v3-20.up.railway.app/.well-known/mcp/server.json"
+      "tool": "manual"
     }
   }
 }
