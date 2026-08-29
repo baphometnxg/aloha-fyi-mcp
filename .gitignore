@@ -1,5 +1,7 @@
 node_modules/
 dist/
+# Generated at install time by .cursor/make-events.js (dates are relative to now)
+data/
 *.log
 .env
 .env.*

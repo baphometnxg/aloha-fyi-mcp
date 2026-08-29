@@ -1,0 +1,12 @@
+{
+  "name": "aloha.fyi MCP (Hawaii tourism)",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "mcp-http-server",
+      "command": "DATABASE_URL=\"postgresql://aloha:aloha@localhost:5432/aloha\" PORT=9624 node dist/http.js"
+    }
+  ],
+  "ports": [{ "name": "mcp-http-server", "port": 9624 }]
+}
