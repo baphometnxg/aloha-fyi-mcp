@@ -1,12 +1,12 @@
 # aloha.fyi MCP Server 🌺
 
-**The first dedicated Hawaii tourism MCP server.** Hawaii tours, events, and deals for AI assistants — now with **AAAK** structured-response support so consumer agents can parse results without re-parsing prose.
+**Live, bookable Hawaiʻi data for AI assistants.** Tours, events, restaurants, weather, and day plans — now with **AAAK** structured-response support so consumer agents can parse results without re-parsing prose.
 
 When someone asks Claude, ChatGPT, or any AI "what should I do in Hawaii?" — this MCP server returns real, bookable data:
 
-- **2,500+ bookable experiences** from partner booking platforms (live counts: [/health](https://mcp.aloha.fyi/health))
+- **2,100+ bookable experiences** from Viator, GetYourGuide, Klook, and Groupon (live counts: [/health](https://mcp.aloha.fyi/health))
 - **Live events** across Oahu, Maui, Big Island, and Kauai, refreshed weekly
-- **600+ curated restaurants** across the islands
+- **600+ curated restaurants** on Oʻahu
 - **Live weather** for all four islands (OpenMeteo)
 - **Day-plan itineraries** with morning / lunch / afternoon / dinner picks
 - **Affiliate tracking** on every booking link
@@ -136,7 +136,7 @@ curl -X POST https://mcp.aloha.fyi/mcp \
 ## Tools
 
 ### `search_hawaii_tours`
-Search 2,500+ bookable Hawaii tours and activities by keyword, island, price range. Returns tours with booking links; filter by platform via `source`.
+Search 2,100+ bookable Hawaii tours and activities by keyword, island, price range. Returns tours with booking links; filter by platform via `source`.
 
 | Param | Type | Description |
 |---|---|---|
@@ -147,7 +147,7 @@ Search 2,500+ bookable Hawaii tours and activities by keyword, island, price ran
 | `limit` | number | Results (max 20, default 5) |
 
 ### `get_hawaii_deals`
-Find budget deals and discounts. Returns discounted and low-price options sorted cheapest first.
+Find budget-friendly tours and activities under a price cap. Results are grouped into $10 price bands, with Viator listings and higher review counts first within each band.
 
 | Param | Type | Description |
 |---|---|---|
@@ -163,6 +163,41 @@ Find upcoming events, concerts, festivals, and nightlife across all Hawaiian isl
 | `query` | string | e.g. "live music", "luau", "concert" |
 | `island` | `oahu` \| `maui` \| `big_island` \| `kauai` \| `any` | Defaults to `any` |
 | `days_ahead` | number | How many days ahead to search (default 7) |
+
+### `find_hawaii_restaurants`
+Find restaurants, coffee shops, poke bars, ramen, bakeries, and food trucks in Waikīkī and across Oʻahu.
+
+| Param | Type | Description |
+|---|---|---|
+| `query` | string | e.g. "poke", "sushi", "local plate lunch" |
+| `category` | `any` \| `fine-dining` \| `casual` \| `local-plate` \| `poke` \| `ramen` \| `food-truck` \| `cafe` \| `coffee` \| `bakery` \| `dessert` \| `breakfast` \| `bar` | Defaults to `any` |
+| `neighborhood` | string | e.g. "waikiki", "kaimuki" |
+| `limit` | number | Results (max 15, default 5) |
+
+### `get_hawaii_weather`
+Current conditions and a 1 to 7 day forecast, read at sea level where most visitors stay: Waikīkī, Kāʻanapali, Līhuʻe, and Kailua-Kona. Returns temperature, precipitation, wind, and UV index.
+
+| Param | Type | Description |
+|---|---|---|
+| `island` | `oahu` \| `maui` \| `big_island` \| `kauai` (required) | Which island |
+| `days` | number | Forecast days, 1 to 7 (default 3) |
+
+### `plan_hawaii_day`
+Build a day itinerary for an island: a morning activity, lunch spot, afternoon activity, and dinner spot, picked from the live catalog.
+
+| Param | Type | Description |
+|---|---|---|
+| `island` | `oahu` \| `maui` \| `big_island` \| `kauai` | Defaults to `oahu` |
+| `vibe` | `adventure` \| `chill` \| `cultural` \| `romantic` \| `family` \| `budget` | Defaults to `chill` |
+| `max_budget_per_person` | number | Max USD per person for paid activities (default 300) |
+
+---
+
+## Limits and disclosure
+
+- Rate limits: 60 requests per minute and 500 per day per IP.
+- Booking happens on the partner site. Booking links are aloha.fyi tracked redirects, and aloha.fyi may earn a commission.
+- Prices are catalog estimates. Check the provider for the day's price and availability.
 
 ---
 
@@ -194,7 +229,7 @@ Full privacy policy: [aloha.fyi/privacy](https://www.aloha.fyi/privacy)
 
 Built by [Michael Crain](https://aloha.fyi) — Hawaii resident, cinematographer, and founder of aloha.fyi.
 
-**aloha.fyi** is an AI-powered multilingual tourism concierge for Hawaii's visitor industry. The concierge agent "Nani" speaks 5 languages (English, Japanese, Korean, Chinese, Spanish) and has access to 2,500+ bookable experiences across multiple partner platforms.
+**aloha.fyi** is an AI-powered multilingual tourism concierge for Hawaii's visitor industry. The concierge agent "Nani" speaks 5 languages (English, Japanese, Korean, Chinese, Spanish) and has access to 2,100+ bookable experiences across multiple partner platforms.
 
 This MCP server exposes a subset of that capability to any AI assistant that speaks the Model Context Protocol.
 
