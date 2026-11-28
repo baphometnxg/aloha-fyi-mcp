@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.baphometnxg/aloha-fyi-mcp",
   "title": "aloha.fyi Hawaii",
-  "description": "Read-only Hawaii MCP: 2,500+ tours, 600+ restaurants, events, weather, day itineraries, 4 islands.",
+  "description": "Read-only Hawaii MCP: 2,100+ bookable tours, 600+ Oahu restaurants, events, weather and day plans.",
   "repository": {
     "url": "https://github.com/baphometnxg/aloha-fyi-mcp",
     "source": "github"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "websiteUrl": "https://aloha.fyi",
   "remotes": [
     {
